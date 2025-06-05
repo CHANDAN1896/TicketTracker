@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using TicketTracker.Context;
+
 namespace TicketTracker
 {
     public class Program
@@ -6,9 +9,11 @@ namespace TicketTracker
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            builder.Services.AddDbContext<TicketDbContext>(option => option.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
