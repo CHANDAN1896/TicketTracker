@@ -27,7 +27,7 @@ namespace TicketTracker.Models
         [Required]
         [Phone(ErrorMessage = "Invalid phone number format.")]
         public string? PhoneNumber { get; set; }
-
+        [Required]
         [StringLength(200, ErrorMessage = "Address can't be longer than 200 characters.")]
         public string? Address { get; set; }
 
@@ -35,6 +35,9 @@ namespace TicketTracker.Models
         public string? Roleid { get; set; }
 
         public bool? IsDeleted { get; set; } = null;
+
+
+
 
 
 
