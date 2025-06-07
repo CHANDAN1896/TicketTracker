@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using AutoMapper;
 using TicketTracker.Context;
+using TicketTracker.Mapping;
 
 namespace TicketTracker
 {
@@ -11,6 +13,7 @@ namespace TicketTracker
 
             builder.Services.AddDbContext<TicketDbContext>(option => option.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
             // Add services to the container.
+            builder.Services.AddAutoMapper(typeof(MappingProfile));
             builder.Services.AddControllersWithViews();
 
             
